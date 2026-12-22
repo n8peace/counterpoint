@@ -1,24 +1,43 @@
 # Counterpoint
 
-Every page has an opinion. Counterpoint steelmans the other side.
+**A free Chrome extension that shows you the best argument against whatever you're reading.** On a page that says "buy this", it gives you the best case for not buying. On one that says "X will win", it gives you the strongest case that they won't.
 
-Reading "buy this"? It tells you the best case for not buying. Reading "X will win"? It gives you the strongest case that they won't. No strawmen, no snark, just the best argument a smart person on the other side would make.
+For anyone about to buy, believe, or decide something. No strawmen and no snark, just the case a smart person on the other side would make.
 
-Two ways to use it:
+**[Add it to Chrome](https://chromewebstore.google.com/detail/pmdniabenkibdhapcapofjplbfaopmfk)** · [Use it in Claude Code or another agent](#use-it-in-your-ai-agent)
 
-- **Chrome extension** (this folder). Click the button on any page, press Alt+Shift+C, or highlight text and right-click "Counterpoint this". It answers fast with a short version (what the page says, the other side, three arguments). **Say more** adds the details: what would settle it, searches to read more, and a small chart when real numbers help. Ask follow-up questions in the panel. Keep the panel open and it follows you from tab to tab, showing saved answers instantly; with the free on-device model it can run on new pages by itself.
-- **Agent skill** ([skills/counterpoint](skills/counterpoint/SKILL.md)). Drop it into Claude Code (`~/.claude/skills/`) or any agent that reads `SKILL.md` files, then say "counterpoint this".
+<img src="store/assets/screenshot-1-ring.png" alt="A product page for a $349 sleep ring, with the Counterpoint panel beside it. The panel says what the page claims, then the other side: most people sleep no better a year after buying a tracker." width="760">
+
+*Illustration with a made-up product.*
+
+## Start in a minute
+
+1. [Add Counterpoint from the Chrome Web Store](https://chromewebstore.google.com/detail/pmdniabenkibdhapcapofjplbfaopmfk).
+2. Open any article or product page and click the Counterpoint button, or press Alt+Shift+C.
+3. Pick a model. Chrome's built-in AI is free and needs no key, if your computer supports it (the panel tells you). Otherwise, add your own key from Anthropic, OpenAI, or Google.
+
+You can also highlight one sentence, right-click, and choose **Counterpoint this**. In the panel, **Say more** adds details, including what would settle the question, and you can ask follow-up questions.
+
+## Use it in your AI agent
+
+The same rules come as a skill for Claude Code, Codex, and other agents that read `SKILL.md` files. You need [Node.js](https://nodejs.org). From your project folder:
+
+```sh
+npx skills add n8peace/counterpoint
+```
+
+Then type a normal message, such as "counterpoint: we should rewrite our app in Rust". The skill is one file: [skills/counterpoint/SKILL.md](skills/counterpoint/SKILL.md).
 
 ## How it's different
 
 - **Any page, not just news.** Product pages, forecasts, pitches, op-eds, threads. It names the page's stance first, then argues the other side.
-- **A real steelman, not a balanced summary.** It commits to the opposite case and makes it as strong as an honest expert would.
+- **A real steelman (the strongest version of an argument), not a balanced summary.** It commits to the opposite case and makes it as strong as an honest expert would.
 - **No server, no account, no subscription.** Free on-device AI, or your own key from Anthropic, OpenAI, or Google.
 - **Same brain, two places.** The browser extension and the agent skill share one set of rules, so you get the same counterpoint in Chrome or in your agent.
 
 ## Bring your own model
 
-Counterpoint has no server and costs nothing to run. Pick one:
+The extension is free. Chrome's built-in AI is free too. With your own key, you pay that provider for what you use. Pick one:
 
 | Option | Cost | Notes |
 | --- | --- | --- |
@@ -29,20 +48,18 @@ Counterpoint has no server and costs nothing to run. Pick one:
 
 Keys stay in your browser (`chrome.storage.local`) and go only to that provider.
 
-## Install
-
-**[Get Counterpoint from the Chrome Web Store](https://chromewebstore.google.com/detail/pmdniabenkibdhapcapofjplbfaopmfk)**
-
 ## Install from source (developer mode)
 
 1. Open `chrome://extensions`.
 2. Turn on **Developer mode** (top right).
-3. Click **Load unpacked** and pick this folder.
+3. Download or clone this repository, click **Load unpacked**, and pick its folder.
 4. Pin Counterpoint, open any article, and click it.
 
 ## Privacy
 
-Counterpoint only reads a page when you click it. The page text goes to the model you picked, and nowhere else.
+Counterpoint reads a page when you ask it to. If "Run on its own when I switch pages" is on in the panel's settings and you've given Chrome permission to read pages, it also reads the pages you switch to. The page text goes to the model you picked, and nowhere else. With Chrome's built-in AI, it stays on your computer. Full policy: [PRIVACY.md](PRIVACY.md).
+
+Something unclear or broken? [Open an issue](https://github.com/n8peace/counterpoint/issues).
 
 ## License
 
