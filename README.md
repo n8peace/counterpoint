@@ -57,7 +57,7 @@ Keys stay in your browser (`chrome.storage.local`) and go only to that provider.
 
 ## Privacy
 
-Counterpoint reads a page when you ask it to. If "Run on its own when I switch pages" is on in the panel's settings and you've given Chrome permission to read pages, it also reads the pages you switch to. The page text goes to the model you picked, and nowhere else. With Chrome's built-in AI, it stays on your computer. Full policy: [PRIVACY.md](PRIVACY.md).
+Counterpoint reads a page when you ask it to. If "Run on its own when I switch pages" is on in the panel's settings and you've given Chrome permission to read pages, it also reads the pages you switch to. That setting starts on for Chrome's built-in AI and off for the models that use your own key. The page text goes to the model you picked, and nowhere else. With Chrome's built-in AI, it stays on your computer. Full policy: [PRIVACY.md](PRIVACY.md).
 
 Something unclear or broken? [Open an issue](https://github.com/n8peace/counterpoint/issues).
 
